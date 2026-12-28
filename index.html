@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>رزومه مهندس بنیامین برزگری نائینی</title>
+    <meta name="description" content="وب‌سایت رزومه‌ی بنیامین برزگری نائینی — طراح گرافیک و توسعه‌دهنده‌ی وبسایت">
+    <meta name="theme-color" content="#0b1026">
+
+    <!-- =====================================================
+       جلوگیری از «فلشِ تم اشتباه» هنگام باز شدن صفحه:
+       این چند خط، تم ذخیره‌شده‌ی کاربر را قبل از رندر شدن صفحه
+       روی تگ <html> می‌گذارد تا صفحه همیشه با تمِ درست بالا بیاید.
+       (منطق اصلی دکمه‌ی تغییر تم در فایل script.js است)
+       ===================================================== -->
+    <script>
+        (function() {
+            var saved = 'dark';
+            try {
+                saved = localStorage.getItem('theme') || 'dark';
+            } catch (e) {}
+            document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+        })();
+    </script>
+
+    <!-- آیکون سایت (لوگوی حرف «ب» با پس‌زمینه‌ی گرادیان) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%236366f1'/%3E%3Cstop%20offset='.55'%20stop-color='%238b5cf6'/%3E%3Cstop%20offset='1'%20stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='url(%23g)'/%3E%3Ctext%20x='32'%20y='43'%20font-size='30'%20font-weight='bold'%20text-anchor='middle'%20fill='%23ffffff'%20font-family='sans-serif'%3E&#x628;%3C/text%3E%3C/svg%3E">
+
+    <!-- فونت وزیرمتن از گوگل‌فونت (اگر اینترنت نبود، خودکار از Tahoma استفاده می‌شود) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- آیکون‌های FontAwesome (برای آیکون‌های مهارت‌ها، تماس و دکمه‌ها) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- استایل اصلی سایت (همه‌ی استایل‌ها در فایل جدا style.css است) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+    <!-- لینک پرش برای کاربران کیبورد (دسترس‌پذیری) -->
+    <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+
+    <!-- نوار پیشرفت اسکرول (بالای صفحه) -->
+    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+    <!-- لایه‌ی تاریک پشت منوی موبایل (کلیک روی آن، منو را می‌بندد) -->
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+    <!-- ==================== ۱) هدر ==================== -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+
+            <!-- عنوان سایت -->
+            <a href="#top" class="brand" aria-label="رفتن به بالای صفحه">
+                <span class="brand-mark" aria-hidden="true">ب</span>
+                <span class="brand-text">
+          <span class="brand-title">رزومه مهندس <span class="gradient-text">بنیامین برزگری نائینی</span></span>
+                <span class="brand-sub">طراح گرافیک و برنامه‌نویس</span>
+                </span>
+            </a>
+
+            <!-- منوی دسترسی سریع به بخش‌های سایت -->
+            <nav class="main-nav" id="mainNav" aria-label="ناوبری اصلی">
+                <ul>
+                    <li><a class="nav-link active" href="#hero">خانه</a></li>
+                    <li><a class="nav-link" href="#about">درباره من</a></li>
+                    <li><a class="nav-link" href="#skills">مهارت‌ها</a></li>
+                    <li><a class="nav-link" href="#projects">پروژه‌ها</a></li>
+                    <li><a class="nav-link" href="#contact">تماس با من</a></li>
+                </ul>
+            </nav>
+
+            <!-- دکمه‌ی تغییر تم روشن / تیره (آیکون آن با JS عوض می‌شود) -->
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم روشن و تیره">
+        <i class="fa-solid fa-sun" id="themeIcon" aria-hidden="true"></i>
+      </button>
+
+            <!-- دکمه‌ی منو (فقط در موبایل دیده می‌شود) -->
+            <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="باز و بسته کردن منو">
+        <span></span><span></span><span></span>
+      </button>
+
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- ==================== ۲) بخش خانه (Hero) ==================== -->
+        <section class="hero" id="hero">
+
+            <!-- هاله‌های نورانی پس‌زمینه (فقط تزئینی) -->
+            <div class="hero-bg" aria-hidden="true">
+                <span class="orb orb-1"></span>
+                <span class="orb orb-2"></span>
+                <span class="orb orb-3"></span>
+            </div>
+
+            <div class="container hero-inner">
+
+                <!-- ستون تصویر: عکس با قاب گرادیانی چرخان و انیمیشن شنار -->
+                <div class="hero-visual reveal">
+                    <div class="avatar-wrap">
+
+                        <!-- حلقه‌ی چرخان و قاب عکس (تزئینی) -->
+                        <span class="avatar-ring" aria-hidden="true"></span>
+                        <span class="avatar-frame" aria-hidden="true"></span>
+
+                        <!-- ★★★ محل درج تصویر شما در بخش Hero ★★★
+                 آدرس داخل src را با آدرس عکس خودت جایگزین کن؛
+                 مثلاً: src="images/profile.jpg"
+                 (فعلاً یک عکس موقتِ اینترنتی قرار داده شده است) -->
+                        <img class="avatar-img" src="personal.png" alt="تصویر بنیامین برزگری نائینی" width="340" height="340" data-fallback>
+
+                        <!-- اگر عکس لود نشود، به‌جای آن این کادر با حرف «ب» نمایش داده می‌شود -->
+                        <span class="avatar-fallback" aria-hidden="true">ب</span>
+                    </div>
+
+                    <!-- دو نشانِ شناور تزئینی کنار عکس -->
+                    <span class="float-chip chip-1"><i class="fa-solid fa-code" aria-hidden="true"></i> کدنویسی</span>
+                    <span class="float-chip chip-2"><i class="fa-solid fa-palette" aria-hidden="true"></i> طراحی</span>
+                </div>
+
+                <!-- ستون متن: سلام، نام و عنوان شغلی -->
+                <div class="hero-text">
+                    <span class="hero-hello reveal"><i class="fa-solid fa-hand" aria-hidden="true"></i> سلام! خوش آمدید</span>
+                    <h1 class="hero-name reveal" style="--d:.08s">بنیامین برزگری نائینی</h1>
+
+                    <!-- عنوان شغلی شما -->
+                    <p class="hero-role reveal" style="--d:.16s">توسعه‌دهنده وبسایت</p>
+
+                    <!-- متن معرفی کوتاه (پیش‌فرض) — می‌توانی با متن خودت جایگزین کنی -->
+                    <p class="hero-lead reveal" style="--d:.24s">
+                        به وبسایت شخصی من خوش آمدید؛ اینجا می‌توانی با من و مهارت‌هایم آشنا شوی، پروژه‌هایم را ببینی و از طریق راه‌های ارتباطی با من در تماس باشی.
+                    </p>
+
+                    <div class="hero-actions reveal" style="--d:.32s">
+                        <a href="#projects" class="btn btn-primary">مشاهده‌ی پروژه‌ها <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+                        <a href="#contact" class="btn btn-ghost">تماس با من</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نشانگر اسکرول به پایین -->
+            <a class="scroll-hint" href="#about" aria-label="رفتن به بخش درباره من">
+                <i class="fa-solid fa-computer-mouse" aria-hidden="true"></i>
+                <span>اسکرول کنید</span>
+            </a>
+        </section>
+
+        <!-- ==================== ۳) بخش درباره من ==================== -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag">آشنایی بیشتر</span>
+                    <h2 class="section-title">درباره من</h2>
+                </div>
+
+                <div class="about-inner">
+
+                    <!-- ستون تصویر -->
+                    <div class="about-visual reveal">
+                        <div class="about-frame">
+                            <!-- ★★★ محل درج تصویر شما در بخش «درباره من» ★★★
+                   آدرس داخل src را با آدرس عکس خودت جایگزین کن؛
+                   مثلاً: src="images/about.jpg"
+                   (فعلاً یک عکس موقتِ اینترنتی قرار داده شده است) -->
+                            <img src="personal.png" alt="تصویر بنیامین برزگری نائینی" width="480" height="480" loading="lazy" data-fallback>
+                            <!-- اگر عکس لود نشود، این کادر با حرف «ب» نشان داده می‌شود -->
+                            <span class="avatar-fallback" aria-hidden="true">ب</span>
+                        </div>
+                    </div>
+
+                    <!-- ستون متن -->
+                    <div class="about-text reveal" style="--d:.15s">
+                        <!-- ★★★ متن پیش‌فرض «درباره من» ★★★
+                 این پاراگراف را با متن دلخواه خودت جایگزین کن. -->
+                        <p>
+                            سلام! من
+                            <strong class="gradient-text">بنیامین برزگری نائینی</strong> هستم؛ طراح گرافیک و توسعه‌دهنده‌ی وبسایت. مقطع لیسانس رو در رشتۀ مهندسی کامپیوتر گرایش نرم‌افزار و مقطع فوق‌لیسانس رو در رشتۀ مهندسی کامپیوتر گذروندم.
+                        </p>
+
+                        <!-- سه برچسب تزئینی (به‌دلخواه می‌توانی کم و زیادشان کنی) -->
+                        <div class="about-chips">
+                            <span class="chip"><i class="fa-solid fa-palette" aria-hidden="true"></i> طراحی گرافیک</span>
+                            <span class="chip"><i class="fa-solid fa-code" aria-hidden="true"></i> توسعه‌ی فرانت‌اند</span>
+                            <span class="chip"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i> رابط کاربری</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ۴) بخش مهارت‌ها ==================== -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag">تخصص‌ها</span>
+                    <h2 class="section-title">مهارت‌های من</h2>
+                    <p class="section-desc">میزان تسلط من روی هر مهارت با ستاره مشخص شده است.</p>
+                </div>
+
+                <!-- مهارت‌ها با FlexBox کنار هم قرار می‌گیرند و در موبایل به‌طور خودکار می‌شکنند -->
+                <div class="skills-flex">
+
+                    <!-- ★ کارت مهارت ۱: HTML (۵ ستاره)
+               برای تغییر سطح تسلط: تعداد «fa-solid fa-star» را کم یا زیاد کن
+               و در ازای آن «fa-regular fa-star» (ستاره‌ی خالی) بگذار -->
+                    <div class="skill-card reveal" style="--skill-color:#e44d26; --skill-glow:rgba(228,77,38,.35)">
+                        <i class="fa-brands fa-html5 skill-icon" aria-hidden="true"></i>
+                        <h3 class="skill-name">HTML</h3>
+                        <div class="stars" aria-label="سطح تسلط: ۵ از ۵">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="skill-level">حرفه‌ای</span>
+                    </div>
+
+                    <!-- ★ کارت مهارت ۲: CSS (۵ ستاره) -->
+                    <div class="skill-card reveal" style="--skill-color:#2b6cb0; --skill-glow:rgba(43,108,176,.35); --d:.08s">
+                        <i class="fa-brands fa-css3-alt skill-icon" aria-hidden="true"></i>
+                        <h3 class="skill-name">CSS</h3>
+                        <div class="stars" aria-label="سطح تسلط: ۵ از ۵">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="skill-level">حرفه‌ای</span>
+                    </div>
+
+                    <!-- ★ کارت مهارت ۳: JavaScript (۴ ستاره) -->
+                    <div class="skill-card reveal" style="--skill-color:#f7df1e; --skill-glow:rgba(247,223,30,.30); --d:.16s">
+                        <i class="fa-brands fa-js skill-icon" aria-hidden="true"></i>
+                        <h3 class="skill-name">JavaScript</h3>
+                        <div class="stars" aria-label="سطح تسلط: ۴ از ۵">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                        </div>
+                        <span class="skill-level">پیشرفته</span>
+                    </div>
+
+                    <!-- ★ کارت مهارت ۴: UI/UX (۴ ستاره) -->
+                    <div class="skill-card reveal" style="--skill-color:#d946ef; --skill-glow:rgba(217,70,239,.35); --d:.24s">
+                        <i class="fa-solid fa-pen-ruler skill-icon" aria-hidden="true"></i>
+                        <h3 class="skill-name">UI/UX</h3>
+                        <div class="stars" aria-label="سطح تسلط: ۴ از ۵">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                        </div>
+                        <span class="skill-level">پیشرفته</span>
+                    </div>
+
+                    <!-- ★ کارت مهارت ۵: Python (۴ ستاره) -->
+                    <div class="skill-card reveal" style="--skill-color:#4b8bbe; --skill-glow:rgba(75,139,190,.35); --d:.32s">
+                        <i class="fa-brands fa-python skill-icon" aria-hidden="true"></i>
+                        <h3 class="skill-name">Python</h3>
+                        <div class="stars" aria-label="سطح تسلط: ۴ از ۵">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                        </div>
+                        <span class="skill-level">پیشرفته</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ۵) بخش پروژه‌ها ==================== -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag">نمونه‌کارها</span>
+                    <h2 class="section-title">پروژه‌های من</h2>
+                    <!-- توضیح بالای بخش (فعلاً تستی) -->
+                    <p class="section-desc">فعلاً همه‌ی کارت‌های این بخش «تستی» هستند و بعداً با پروژه‌های واقعی خودت جایگزین می‌شوند.</p>
+                </div>
+
+                <!-- پروژه‌ها با CSS Grid به‌صورت کارت نمایش داده می‌شوند -->
+                <div class="projects-grid">
+
+                    <!-- ★ کارت پروژه ۱ (همه‌ی اطلاعات تستی است) -->
+                    <article class="project-card reveal">
+                        <div class="project-thumb">
+                            <!-- تصویر تستی پروژه — با تصویر واقعی پروژه‌ی خودت جایگزین کن -->
+                            <img src="https://picsum.photos/seed/proj1/640/400" alt="پیش‌نمایش پروژه‌ی نمونه ۱" loading="lazy">
+                            <div class="project-overlay">
+                                <!-- لینک دسترسی تستی — آدرس واقعی پروژه‌ات را جایگزین کن -->
+                                <a href="https://example.com" target="_blank" rel="noopener" class="btn-view">
+                  مشاهده‌ی پروژه <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">فروشگاه اینترنتی</h3>
+                            <!-- جمله‌ی معرفی تستی — با توضیح واقعی خودت جایگزین کن -->
+                            <p class="project-desc">نمونه‌ی آزمایشی یک فروشگاه با صفحه‌ی محصولات و سبد خرید.</p>
+                            <div class="project-tags"><span>HTML</span><span>CSS</span></div>
+                            <a class="project-link" href="https://example.com" target="_blank" rel="noopener">
+                مشاهده‌ی پروژه <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              </a>
+                        </div>
+                    </article>
+
+                    <!-- ★ کارت پروژه ۲ (تستی) -->
+                    <article class="project-card reveal" style="--d:.08s">
+                        <div class="project-thumb">
+                            <img src="https://picsum.photos/seed/proj2/640/400" alt="پیش‌نمایش پروژه‌ی نمونه ۲" loading="lazy">
+                            <div class="project-overlay">
+                                <a href="https://example.com" target="_blank" rel="noopener" class="btn-view">
+                  مشاهده‌ی پروژه <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">سایت رستوران</h3>
+                            <p class="project-desc">صفحه‌ی معرفی رستوران همراه با منو و بخش رزرو میز.</p>
+                            <div class="project-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+                            <a class="project-link" href="https://example.com" target="_blank" rel="noopener">
+                مشاهده‌ی پروژه <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              </a>
+                        </div>
+                    </article>
+
+                    <!-- ★ کارت پروژه ۳ (تستی) -->
+                    <article class="project-card reveal" style="--d:.16s">
+                        <div class="project-thumb">
+                            <img src="https://picsum.photos/seed/proj3/640/400" alt="پیش‌نمایش پروژه‌ی نمونه ۳" loading="lazy">
+                            <div class="project-overlay">
+                                <a href="https://example.com" target="_blank" rel="noopener" class="btn-view">
+                  مشاهده‌ی پروژه <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">داشبورد مدیریت</h3>
+                            <p class="project-desc">پنل مدیریت با نمودار و جدول برای تمرین طراحی رابط کاربری.</p>
+                            <div class="project-tags"><span>UI/UX</span><span>JS</span></div>
+                            <a class="project-link" href="https://example.com" target="_blank" rel="noopener">
+                مشاهده‌ی پروژه <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              </a>
+                        </div>
+                    </article>
+
+                    <!-- ★ کارت پروژه ۴ (تستی) -->
+                    <article class="project-card reveal" style="--d:.24s">
+                        <div class="project-thumb">
+                            <img src="https://picsum.photos/seed/proj4/640/400" alt="پیش‌نمایش پروژه‌ی نمونه ۴" loading="lazy">
+                            <div class="project-overlay">
+                                <a href="https://example.com" target="_blank" rel="noopener" class="btn-view">
+                  مشاهده‌ی پروژه <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">وبلاگ شخصی</h3>
+                            <p class="project-desc">قالب وبلاگ با صفحه‌ی مقالات و دسته‌بندی مطالب.</p>
+                            <div class="project-tags"><span>HTML</span><span>CSS</span></div>
+                            <a class="project-link" href="https://example.com" target="_blank" rel="noopener">
+                مشاهده‌ی پروژه <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              </a>
+                        </div>
+                    </article>
+
+                    <!-- ★ کارت پروژه ۵ (تستی) -->
+                    <article class="project-card reveal" style="--d:.32s">
+                        <div class="project-thumb">
+                            <img src="https://picsum.photos/seed/proj5/640/400" alt="پیش‌نمایش پروژه‌ی نمونه ۵" loading="lazy">
+                            <div class="project-overlay">
+                                <a href="https://example.com" target="_blank" rel="noopener" class="btn-view">
+                  مشاهده‌ی پروژه <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">لندینگ استارتاپ</h3>
+                            <p class="project-desc">صفحه‌ی معرفی محصول با بخش‌های مزیت‌ها و نظرات کاربران.</p>
+                            <div class="project-tags"><span>UI/UX</span><span>JS</span></div>
+                            <a class="project-link" href="https://example.com" target="_blank" rel="noopener">
+                مشاهده‌ی پروژه <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              </a>
+                        </div>
+                    </article>
+
+                    <!-- ★ کارت پروژه ۶ (تستی) -->
+                    <article class="project-card reveal" style="--d:.40s">
+                        <div class="project-thumb">
+                            <img src="https://picsum.photos/seed/proj6/640/400" alt="پیش‌نمایش پروژه‌ی نمونه ۶" loading="lazy">
+                            <div class="project-overlay">
+                                <a href="https://example.com" target="_blank" rel="noopener" class="btn-view">
+                  مشاهده‌ی پروژه <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">ماشین‌حساب وب</h3>
+                            <p class="project-desc">یک ماشین‌حساب ساده برای تمرین منطق کدنویسی و رویدادها.</p>
+                            <div class="project-tags"><span>JS</span><span>HTML</span></div>
+                            <a class="project-link" href="https://example.com" target="_blank" rel="noopener">
+                مشاهده‌ی پروژه <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ۶) بخش تماس با من ==================== -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag">ارتباط</span>
+                    <h2 class="section-title">تماس با من</h2>
+                    <p class="section-desc">از طریق هر یک از راه‌های زیر می‌توانی با من در ارتباط باشی.</p>
+                </div>
+
+                <div class="contact-flex">
+
+                    <!-- ★ کارت ایمیل — مقدار تستی است؛ آدرس واقعی خودت را جایگزین کن -->
+                    <a class="contact-card reveal" href="mailto:benyamin@example.com" style="--c1:#6366f1; --c2:#8b5cf6">
+                        <span class="contact-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                        <span class="contact-info">
+              <span class="contact-label">ایمیل</span>
+                        <span class="contact-value" dir="ltr">benyamin@example.com</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-left contact-arrow" aria-hidden="true"></i>
+                    </a>
+
+                    <!-- ★ کارت لینکدین — مقدار تستی است؛ آدرس واقعی خودت را جایگزین کن -->
+                    <a class="contact-card reveal" href="https://www.linkedin.com/in/benyamin-example" target="_blank" rel="noopener" style="--c1:#0a66c2; --c2:#3b82f6; --d:.08s">
+                        <span class="contact-icon"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>
+                        <span class="contact-info">
+              <span class="contact-label">لینکدین</span>
+                        <span class="contact-value" dir="ltr">linkedin.com/in/benyamin-example</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-left contact-arrow" aria-hidden="true"></i>
+                    </a>
+
+                    <!-- ★ کارت گیت‌هاب — مقدار تستی است؛ نام کاربری واقعی خودت را جایگزین کن -->
+                    <a class="contact-card reveal" href="https://github.com/benyamin-example" target="_blank" rel="noopener" style="--c1:#374151; --c2:#6b7280; --d:.16s">
+                        <span class="contact-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+                        <span class="contact-info">
+              <span class="contact-label">گیت‌هاب</span>
+                        <span class="contact-value" dir="ltr">github.com/benyamin-example</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-left contact-arrow" aria-hidden="true"></i>
+                    </a>
+
+                    <!-- ★ کارت شماره تماس — مقدار تستی است؛ شماره واقعی خودت را جایگزین کن
+               (هم در href با tel: و هم در متن نمایشی) -->
+                    <a class="contact-card reveal" href="tel:+989131231122" style="--c1:#8b5cf6; --c2:#d946ef; --d:.24s">
+                        <span class="contact-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                        <span class="contact-info">
+              <span class="contact-label">شماره تماس</span>
+                        <span class="contact-value" dir="ltr">+98 913 123 1234</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-left contact-arrow" aria-hidden="true"></i>
+                    </a>
+
+                    <!-- ★ کارت پیام‌رسان بله — مقدار تستی است؛ آی‌دی واقعی خودت را جایگزین کن -->
+                    <a class="contact-card reveal" href="https://ble.ir/benyamin_example" target="_blank" rel="noopener" style="--c1:#6d28d9; --c2:#a855f7; --d:.32s">
+                        <span class="contact-icon"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span>
+                        <span class="contact-info">
+              <span class="contact-label">پیام‌رسان بله</span>
+                        <span class="contact-value" dir="ltr">ble.ir/benyamin_example</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-left contact-arrow" aria-hidden="true"></i>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== ۷) فوتر ==================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <!-- سال به‌صورت خودکار با JS (تقویم شمسی) در تگ span زیر گذاشته می‌شود -->
+            <p class="footer-copy">© <span id="year">۱۴۰۴</span> — بنیامین برزگری نائینی | همه‌ی حقوق محفوظ است.</p>
+            <p class="footer-note">ساخته‌شده با <i class="fa-solid fa-heart" aria-hidden="true"></i> </p>
+        </div>
+    </footer>
+
+    <!-- دکمه‌ی بازگشت به بالای صفحه (با اسکرول ظاهر می‌شود) -->
+    <button class="back-to-top" id="backToTop" type="button" aria-label="بازگشت به بالای صفحه">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+    <!-- رفتارهای سایت: منو، تم، انیمیشن‌ها و ... -->
+    <script src="script.js"></script>
+</body>
+
+</html>
